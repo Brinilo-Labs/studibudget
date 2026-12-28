@@ -89,7 +89,12 @@ function auswerten(anzahl) {
   console.log(text)
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, text)
   const fehler = []
-  if (pfade.length !== anzahl || fehlend.length) fehler.push('Das Ergebnis ist unvollständig.')
+  if (pfade.length !== anzahl)
+    fehler.push(`Nur ${pfade.length} von ${anzahl} Teilen haben einen Bericht.`)
+  else if (fehlend.length)
+    fehler.push(
+      `Ohne Ergebnis: ${fehlend.join(', ')}. Enthält eine Datei nur Typen, in stryker.config.json mit «!» ausnehmen.`,
+    )
   if (score < grenze) fehler.push(`Score ${score.toFixed(2)} % liegt unter ${grenze} %.`)
   for (const f of fehler) console.error(`::error title=Mutationstests::${f}`)
   if (fehler.length) process.exitCode = 1
