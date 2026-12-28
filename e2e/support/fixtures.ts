@@ -9,6 +9,15 @@ export async function anmelden(page: Page, konto: Konto, passwort = konto.passwo
   await page.getByRole('button', { name: 'Anmelden' }).click()
 }
 
+/**
+ * Meldet über die Einstellungen (Reiter «Konto» ist offen) ab und wartet, bis die Anmeldeseite da ist. Ohne das Warten
+ * bricht ein folgendes `anmelden` mit seinem Neuladen das Abmelden ab, und die alte Sitzung bleibt bestehen.
+ */
+export async function abmelden(page: Page) {
+  await page.getByRole('button', { name: 'Abmelden' }).click()
+  await expect(page.getByRole('heading', { name: 'Anmelden' })).toBeVisible()
+}
+
 /** Öffnet die Einstellungen im gewünschten Reiter. */
 export async function einstellungen(
   page: Page,

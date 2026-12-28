@@ -3,6 +3,11 @@ description: Lokales Supabase in Docker starten (ohne Dienste, die die App nicht
 runs:
   using: composite
   steps:
+    # Die Ports 54321 bis 54329 (supabase/config.toml) liegen im Bereich, aus dem Linux ausgehenden Verbindungen zufällig
+    # Ports gibt; ohne Reservierung scheitert der Start gelegentlich mit «address already in use».
+    - name: Ports reservieren
+      shell: bash
+      run: sudo sysctl -w net.ipv4.ip_local_reserved_ports=54320-54329
     - id: cache
       uses: actions/cache@v6
       with:
