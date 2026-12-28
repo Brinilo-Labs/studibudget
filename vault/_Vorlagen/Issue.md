@@ -12,7 +12,7 @@ tags:
 
 # Issue NN — Kurztitel
 
-[github.com/MootSeeker/studibudget/issues/NN](https://github.com/MootSeeker/studibudget/issues/NN)
+[github.com/Brinilo-Labs/studibudget/issues/NN](https://github.com/Brinilo-Labs/studibudget/issues/NN)
 
 > Titel des Issues
 

@@ -76,6 +76,19 @@ jobs:
           path: reports
           retention-days: ${{ github.ref == 'refs/heads/main' && 30 || 14 }}
 
+  # Die vollen Mutationstests laufen wöchentlich (mutation.yml). Hier nur der Start: Stryker lädt, instrumentiert und
+  # lässt die Tests einmal laufen, damit ein Bruch im PR auffällt und nicht erst im Wochenlauf.
+  mutation-probelauf:
+    if: github.event.pull_request.draft != true
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      FC_NUM_RUNS: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: npx stryker run --dryRunOnly
+
   # Zugriffsregeln, Konto und Sync gegen ein lokales Supabase (Docker)
   datenbank:
     if: github.event.pull_request.draft != true
@@ -185,7 +198,7 @@ jobs:
   # src/test/ci.test.ts prüft das. Grün nur, wenn jeder Pflichtjob grün ist (nicht rot, abgebrochen oder übersprungen).
   ci-gesamt:
     if: ${{ always() && github.event.pull_request.draft != true }}
-    needs: [statisch, unit, langsam, datenbank, e2e, build]
+    needs: [statisch, unit, langsam, mutation-probelauf, datenbank, e2e, build]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:

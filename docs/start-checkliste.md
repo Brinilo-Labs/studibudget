@@ -12,7 +12,7 @@ automatisch prüfen lässt, und erinnert an den Rest.
       begrenzt (nur wenige Mails pro Stunde) und nur zum Ausprobieren gedacht. Ohne eigenen Versand scheitern Registrierung
       und «Passwort vergessen» bei mehr als ein paar Personen.
 - [ ] **Adressen setzen** (Supabase › Authentication › URL Configuration): _Site URL_ und _Redirect URL_ =
-      `https://mootseeker.github.io/studibudget/`.
+      `https://brinilo-labs.github.io/studibudget/`.
 - [ ] **Region und Auftragsverarbeitung prüfen**: Region des Projekts (Project Settings › General) und den
       Auftragsverarbeitungsvertrag (DPA) von Supabase. Die Region gehört in die Datenschutzerklärung.
 - [ ] **Registrierung bewusst steuern**: Bis alles oben erledigt ist, «Allow new users to sign up» (Authentication ›

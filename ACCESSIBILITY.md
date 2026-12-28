@@ -22,4 +22,4 @@ Automatische Prüfungen finden nur einen Teil der Probleme. Eine umfassende manu
 
 ## Hindernis melden
 
-Stösst du auf eine Barriere, lege ein [Issue](https://github.com/MootSeeker/studibudget/issues/new/choose) mit dem Fehlerformular an und nenne Seite, Gerät, Browser und ggf. die Hilfstechnik. Wir kümmern uns darum.
+Stösst du auf eine Barriere, lege ein [Issue](https://github.com/Brinilo-Labs/studibudget/issues/new/choose) mit dem Fehlerformular an und nenne Seite, Gerät, Browser und ggf. die Hilfstechnik. Wir kümmern uns darum.
