@@ -71,7 +71,7 @@ npm run dev
 | `npm run test:prop`     | Eigenschaftsbasierte Tests (fast-check)                                                                             |
 | `npm run test:db`       | Tests gegen das lokale Supabase (Zugriffsregeln, Konto, Sync), braucht Docker                                       |
 | `npm run test:e2e`      | Ende-zu-Ende-, Barrierefreiheits- und Bildvergleichstests (Playwright), braucht Docker                              |
-| `npm run test:mutation` | Mutationstests (Stryker), dauert rund 3 Stunden                                                                     |
+| `npm run test:mutation` | Mutationstests (Stryker), dauert mehrere Stunden                                                                    |
 | `npm run check:launch`  | Ist die App bereit für die öffentliche Freigabe?                                                                    |
 | `npx supabase db push`  | Datenbank-Struktur auf das verknüpfte Projekt spielen                                                               |
 

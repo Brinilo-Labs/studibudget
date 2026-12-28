@@ -306,7 +306,8 @@ beträgt 15 s, `asyncUtilTimeout` 4 s.
 - **Referenzbilder auf dem CI-Runner:** Weil lokal nicht jeder Docker hat, entstehen die Bilder im Workflow «Referenzbilder»
   statt in einem Container auf dem eigenen Rechner. Nur Chromium, feste Uhr, feste Daten.
 - **Barrierefreiheit als Test:** axe läuft über alle Seiten, hell und dunkel, Handy und Desktop. Ausnahmen brauchen eine Issue-Nummer.
-- **Mutationstests wöchentlich:** Sie dauern etwa 3 Stunden und laufen deshalb nicht bei jedem PR.
+- **Mutationstests wöchentlich:** Sie brauchen mehrere Stunden Rechenzeit (in der CI auf acht Jobs verteilt) und laufen deshalb nicht
+  bei jedem PR. Ein PR prüft nur mit einem Probelauf, dass Stryker startet.
 - **Kein Branch-Schutz:** Die grüne CI vor dem Merge ist eine Vereinbarung.
 
 Einzelheiten: [testing.md](testing.md).

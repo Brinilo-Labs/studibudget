@@ -102,8 +102,13 @@ Mails landen im Mail-Fänger unter http://127.0.0.1:54324; die E2E-Tests lesen s
 
 ## Mutationstests
 
-`npm run test:mutation` mutiert `src/{domain,crypto,sync,data}/**` und dauert etwa 3 Stunden. In der CI läuft er
-montags und auf Abruf (`workflow_dispatch` von `mutation.yml`); der inkrementelle Zwischenstand wird zwischengespeichert.
+`npm run test:mutation` mutiert `src/{domain,crypto,sync,data}/**` und dauert am Stück mehrere Stunden. In der CI läuft er
+montags und auf Abruf (`workflow_dispatch` von `mutation.yml`), aufgeteilt auf acht parallele Jobs. `scripts/mutation.mjs`
+verteilt die Dateien und wertet am Schluss alle Teile gemeinsam aus; fehlt ein Teil oder eine Datei, ist der Lauf rot.
+Bei jedem PR prüft der Job `mutation-probelauf` (`npx stryker run --dryRunOnly`), dass Stryker startet und die Tests mit
+instrumentiertem Quelltext grün sind. Tests, die Quelltext als Text lesen, gehören deshalb nach `src/test/` und nicht in
+die mutierten Ordner: Stryker schreibt eigenen Code in die Dateien.
+
 Ausgangswert (voller Lauf vom 2026-10-05, 3258 Mutanten): **82,26 %**. Der Lauf bricht ab, wenn der Score unter
 `break: 80` fällt (Ausgangswert minus 2). Nach Bereich: `src/crypto` 92,4 %, `src/domain` 85,2 %, `src/sync` 79,1 %,
 `src/data` 78,6 %. Die meisten überlebenden Mutanten stecken in `src/data/hooks.ts` (134, von keinem Unit-Test erfasst),
