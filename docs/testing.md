@@ -109,10 +109,10 @@ Bei jedem PR prüft der Job `mutation-probelauf` (`npx stryker run --dryRunOnly`
 instrumentiertem Quelltext grün sind. Tests, die Quelltext als Text lesen, gehören deshalb nach `src/test/` und nicht in
 die mutierten Ordner: Stryker schreibt eigenen Code in die Dateien.
 
-Ausgangswert (voller Lauf vom 2026-10-05, 3258 Mutanten): **82,26 %**. Der Lauf bricht ab, wenn der Score unter
-`break: 80` fällt (Ausgangswert minus 2). Nach Bereich: `src/crypto` 92,4 %, `src/domain` 85,2 %, `src/sync` 79,1 %,
-`src/data` 78,6 %. Die meisten überlebenden Mutanten stecken in `src/data/hooks.ts` (134, von keinem Unit-Test erfasst),
-`src/domain/period.ts` (38) und `src/domain/monthView.ts` (36).
+Letzter voller Lauf (2026-12-28, 5101 Mutanten, 61 Minuten): **86,39 %**; Ausgangswert vom 2026-10-05: 82,26 %. Der Lauf
+wird rot, wenn der Score unter `break: 80` fällt. Nach Bereich: `src/crypto` 87,2 %, `src/data` 86,9 %, `src/domain` 86,6 %,
+`src/sync` 81,3 %. Die meisten überlebenden Mutanten stecken in `src/domain/monthView.ts` (54), `src/data/catalog.ts` (47),
+`src/domain/templates.ts` und `src/domain/qrBill.ts` (je 42).
 
 ## Bekannte Eigenheiten
 
