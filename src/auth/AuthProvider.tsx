@@ -8,7 +8,7 @@ import {
   type ReactNode,
 } from 'react'
 import { db } from '../data/db'
-import { supabase } from './supabase'
+import { isRecoverySession, supabase } from './supabase'
 import * as flows from './flows'
 
 type Status = 'loading' | 'out' | 'in' | 'recovery'
@@ -68,6 +68,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const entry = await db.keystore.get('dek')
       setState((s) => {
         if (s.status === 'recovery') return s
+        if (data.session && isRecoverySession())
+          return { status: 'recovery', email: data.session.user.email ?? null, notice: null }
         if (data.session && entry && entry.email === data.session.user.email)
           return { status: 'in', email: entry.email, notice: null }
         if (data.session) {

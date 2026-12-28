@@ -38,7 +38,7 @@ jobs:
         with:
           name: mutation-teil-${{ matrix.teil }}
           path: reports/mutation
-          retention-days: 1
+          retention-days: 7 # damit «Re-run failed jobs» auch Tage später noch alle Teile findet
 
   auswertung:
     if: ${{ !cancelled() }}
