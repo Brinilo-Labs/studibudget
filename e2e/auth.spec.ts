@@ -2,6 +2,7 @@ import {
   test,
   expect,
   anmelden,
+  abmelden,
   assistentDurchlaufen,
   syncAbwarten,
   einstellungen,
@@ -84,7 +85,7 @@ test('Passwort vergessen: Link aus der Mail, Wiederherstellungsschlüssel, neues
   // Abmelden, mit dem alten Passwort geht nichts mehr, mit dem neuen schon
   await syncAbwarten(page)
   await einstellungen(page, 'Konto')
-  await page.getByRole('button', { name: 'Abmelden' }).click()
+  await abmelden(page)
   await anmelden(page, konto)
   await expect(page.getByRole('alert')).toHaveText('E-Mail oder Passwort stimmt nicht.')
   await anmelden(page, konto, neu)

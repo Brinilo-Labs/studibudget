@@ -1,4 +1,4 @@
-import { anmelden, expect, syncAbwarten, test, einstellungen } from './support/fixtures'
+import { abmelden, anmelden, expect, syncAbwarten, test, einstellungen } from './support/fixtures'
 import { kontoExistiert } from './support/konto'
 
 const NEU = 'Ganz-neues-Passwort-2'
@@ -22,7 +22,7 @@ test('Passwort ändern: das alte gilt nicht mehr, das neue öffnet dieselben Dat
   await expect(bereich.getByRole('status')).toHaveText('Passwort geändert.')
 
   await syncAbwarten(page)
-  await page.getByRole('button', { name: 'Abmelden' }).click()
+  await abmelden(page)
   await anmelden(page, konto)
   await expect(page.getByRole('alert')).toHaveText('E-Mail oder Passwort stimmt nicht.')
   await anmelden(page, konto, NEU)
@@ -79,7 +79,6 @@ test('Abmelden leert die Daten auf dem Gerät', async ({ eingerichtet: { page } 
   // Ohne ausstehende Änderungen meldet «Abmelden» ohne Rückfrage ab (#170).
   await syncAbwarten(page)
   await einstellungen(page, 'Konto')
-  await page.getByRole('button', { name: 'Abmelden' }).click()
-  await expect(page.getByRole('heading', { name: 'Anmelden' })).toBeVisible()
+  await abmelden(page)
   expect(await zeilen()).toBe(0)
 })
