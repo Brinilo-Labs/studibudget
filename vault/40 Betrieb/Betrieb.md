@@ -13,7 +13,7 @@ tags:
 
 # Betrieb
 
-- **Hosting:** GitHub Pages, Basis `/studibudget/`. Der Workflow `deploy.yml` führt auf PRs und `main` parallele Jobs aus (statisch, unit mit Coverage, langsam, mutation-probelauf, datenbank mit lokalem Supabase, e2e in Chromium und WebKit, build, bericht); das Deployment passiert nur auf `main` und erst nach allen Jobs.
+- **Hosting:** GitHub Pages, Basis `/studibudget/`, Adresse https://brinilo-labs.github.io/studibudget/. Das Repo gehört jetzt der Organisation `Brinilo-Labs`; die alte Adresse unter `mootseeker.github.io` liefert 404. Der Workflow `deploy.yml` führt auf PRs und `main` parallele Jobs aus (statisch, unit mit Coverage, langsam, mutation-probelauf, datenbank mit lokalem Supabase, e2e in Chromium und WebKit, build, bericht); das Deployment passiert nur auf `main` und erst nach allen Jobs.
 - **Backend:** Supabase-Projekt (Auth + Tabellen `user_keys`, `records`, RPC `push_records`, `delete_account`). Die
   Projekt-URL steht ohnehin öffentlich in der Content-Security-Policy; den Anon-Key liefern GitHub-Variablen
   (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`) beim Build.
@@ -32,7 +32,7 @@ tags:
   - Merge nur bei komplett grüner CI und mit Kevins OK, wie bei jedem PR. Kein Auto-Merge.
   - Titel bleiben englisch und ohne Issue-Nummer (z. B. «Bump vite from 7.1.0 to 7.1.2»): bewusste Ausnahme von Regel 9 in `CLAUDE.md`, weil Dependabot sie selbst setzt und kein Issue dahinter steht. Ein Thema pro PR gilt weiter (eine Gruppe oder ein Major-Update).
   - Die Workflows brauchen dafür keine Geheimnisse: Dependabot-PRs bekommen keine Actions-Secrets, `GITHUB_TOKEN` nur lesend. «Deploy» baut ohne `VITE_*`-Variablen (die CSP prüft die Supabase-URL nur, wenn sie gesetzt ist), Datenbank- und E2E-Tests laufen gegen das lokale Supabase im Runner. Der Job `deploy` läuft nur auf `main`. Beleg mit dem ersten Dependabot-PR noch offen ([[Offene Punkte]]).
-  - Fremd-Actions (`gitleaks/gitleaks-action`, `lycheeverse/lychee-action`) hängen an einem Commit-SHA mit der Version als Kommentar; Dependabot hebt SHA und Kommentar gemeinsam an. `actions/*` bleiben vorerst an Tags.
+  - Die Fremd-Action `lycheeverse/lychee-action` hängt an einem Commit-SHA mit der Version als Kommentar; Dependabot hebt SHA und Kommentar gemeinsam an. gitleaks läuft seit #229 direkt als Programm (die Action verlangt bei Organisationen eine Lizenz); Version und Prüfsumme in `doku.yml` von Hand anheben. `actions/*` bleiben vorerst an Tags.
   - Dependabot-Warnungen und Sicherheits-Updates schaltet Kevin in den Repo-Einstellungen ein (Settings → Code security).
 - **Merge-Einstellungen (seit 2026-10-10):** nur Squash-Merge erlaubt (Merge-Commit und Rebase aus), Commit-Titel = PR-Titel, Commit-Nachricht leer (die PR-Nummer im Titel verweist auf Beschreibung und Verlauf). GitHub löscht den Branch nach dem Merge selbst.
 - **Aufräumen:** Remote-Branches löscht GitHub beim Merge; lokal `git fetch --prune` und die lokalen Branches entfernen. `backup-vor-umschreiben` (lokal) ist das Backup von der Historienbereinigung.

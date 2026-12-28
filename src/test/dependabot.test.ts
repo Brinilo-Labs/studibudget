@@ -41,11 +41,16 @@ describe('Dependabot (#190)', () => {
     }
   })
 
-  it('AK-5: gitleaks und lychee zeigen auf einen Commit-SHA mit Version als Kommentar', () => {
+  it('AK-5: lychee zeigt auf einen Commit-SHA mit Version als Kommentar', () => {
+    const zeile = lese('.github/workflows/doku.yml')
+      .split('\n')
+      .find((z) => z.includes('uses: lycheeverse/lychee-action@'))!
+    expect(zeile).toMatch(/lychee-action@[0-9a-f]{40} # v\d+\.\d+\.\d+$/)
+  })
+
+  it('gitleaks läuft mit fester Version und geprüfter Prüfsumme', () => {
     const doku = lese('.github/workflows/doku.yml')
-    for (const action of ['gitleaks/gitleaks-action', 'lycheeverse/lychee-action']) {
-      const zeile = doku.split('\n').find((z) => z.includes(`uses: ${action}@`))!
-      expect(zeile).toMatch(new RegExp(`${action}@[0-9a-f]{40} # v\\d+\\.\\d+\\.\\d+$`))
-    }
+    expect(doku).toMatch(/VERSION: \d+\.\d+\.\d+\n\s+SHA256: [0-9a-f]{64}\n/)
+    expect(doku).toContain('sha256sum -c')
   })
 })

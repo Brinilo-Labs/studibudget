@@ -2,14 +2,14 @@
 typ: hub
 bereich: produkt
 status: erledigt
-aktualisiert: 2026-10-09
+aktualisiert: 2026-12-28
 tags:
   - typ/hub
 ---
 
 # Issues
 
-Stand 2026-10-09. Repo: github.com/MootSeeker/studibudget/issues. Offen: #62, #72 (siehe [[Offene Punkte]]).
+Stand 2026-10-09. Repo: github.com/Brinilo-Labs/studibudget/issues. Offen: #62, #72 (siehe [[Offene Punkte]]).
 
 | # | Titel | Umsetzung | PR |
 | --- | --- | --- | --- |

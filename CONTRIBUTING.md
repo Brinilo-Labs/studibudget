@@ -5,7 +5,7 @@ Bitte beachte den [Verhaltenskodex](CODE_OF_CONDUCT.md). Das Projekt steht unter
 
 ## Fehler melden oder etwas vorschlagen
 
-Lege ein [Issue](https://github.com/MootSeeker/studibudget/issues/new/choose) mit dem passenden Formular an (Fehler oder Anforderung).
+Lege ein [Issue](https://github.com/Brinilo-Labs/studibudget/issues/new/choose) mit dem passenden Formular an (Fehler oder Anforderung).
 Eine Anforderung braucht prüfbare Akzeptanzkriterien («AK-1: Wenn … dann …»). Schreibe **keine** echten Finanzdaten, Schlüssel oder Passwörter in Issues: das Repository ist öffentlich.
 Sicherheitslücken meldest du nicht hier, sondern wie in [SECURITY.md](SECURITY.md) beschrieben.
 
