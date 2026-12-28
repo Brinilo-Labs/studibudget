@@ -179,9 +179,9 @@ describe('Rechnung', () => {
         note: '',
       } as never)
       renderAt(id)
-      await screen.findByText('Miete')
+      // Erst wenn die Zahlungen geladen sind, ist der Saldo 0.
+      expect(await screen.findByText(/nichts zu zahlen/)).toBeInTheDocument()
       expect(screen.queryByRole('region', { name: 'Zahlteil' })).toBeNull()
-      expect(screen.getByText(/nichts zu zahlen/)).toBeInTheDocument()
     })
 
     it('AK-4 (#121): bei der Beispiel-IBAN steht ein Hinweis, der nicht gedruckt wird; bei anderer IBAN nicht', async () => {
