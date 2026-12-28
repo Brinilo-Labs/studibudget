@@ -11,3 +11,14 @@ export const supabase: SupabaseClient | null =
         auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true },
       })
     : null
+
+let recovery = false
+// Der Client löst den Link aus der Mail schon beim Laden der Seite ein. Wer erst nach dem ersten Zeichnen zuhört, verpasst
+// das Ereignis, wenn der Server schneller ist; deshalb hört die App hier zu, sobald es den Client gibt.
+supabase?.auth.onAuthStateChange((event) => {
+  if (event === 'PASSWORD_RECOVERY') recovery = true
+  else if (event === 'SIGNED_OUT' || event === 'USER_UPDATED') recovery = false
+})
+
+/** Stammt die Sitzung aus dem Link «Passwort vergessen»? Verlässlich, sobald `getSession` geantwortet hat. */
+export const isRecoverySession = () => recovery

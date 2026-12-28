@@ -7,6 +7,7 @@ die Versionen folgen [Semantic Versioning](https://semver.org/lang/de/).
 
 ### Behoben
 
+- Passwort vergessen: Der Link aus der Mail führt jetzt immer zu «Neues Passwort festlegen». Bisher zeigte die App manchmal die Anmeldung mit «E-Mail bestätigt», und der Link war verbraucht (#235).
 - Einstellungen: Semester werden geprüft. Ein leerer Name oder zwei Semester, die sich einen Monat teilen, lassen sich nicht speichern (die Meldung nennt Semester und Monat); Monate ohne Semester zeigen nur einen Hinweis. Bisher konnte ein Name aus Leerzeichen gespeichert werden und machte die eigene Sicherung unbrauchbar (#183).
 - Einstellungen: Semester, Ampel und Bankverbindung zeigen nach einem Landwechsel oder Sync von einem anderen Gerät die neuen gespeicherten Werte. Bei ungespeicherten Eingaben erscheint ein Hinweis, «Speichern» überschreibt nicht mehr still (#184).
 - Statistik: «Ø Ausgaben pro Monat» teilt nur noch durch Monate bis und mit dem laufenden; zukünftige Monate des Zeitraums zählen nicht mehr mit. Liegt der Zeitraum ganz in der Vergangenheit, bleibt der Wert gleich. Die Kachel nennt die Regel, in der Monatsansicht heisst die Beschriftung «Ø letzte 3 Monate mit Werten» (#163).

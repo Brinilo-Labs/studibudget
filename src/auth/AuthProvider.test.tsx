@@ -8,11 +8,15 @@ import { store } from '../data/store'
 import { fakeSupabase, USER } from '../test/fakeSupabase'
 import { AuthProvider, useAuth } from './AuthProvider'
 
-const hold = vi.hoisted(() => ({ current: null as null | { client: unknown } }))
+const hold = vi.hoisted(() => ({
+  current: null as null | { client: unknown },
+  recovery: false,
+}))
 vi.mock('./supabase', () => ({
   get supabase() {
     return hold.current?.client ?? null
   },
+  isRecoverySession: () => hold.recovery,
 }))
 const flows = vi.hoisted(() => ({ login: vi.fn(), resetWithRecovery: vi.fn(), logout: vi.fn() }))
 vi.mock('./flows', async (orig) => ({ ...(await orig<typeof import('./flows')>()), ...flows }))
@@ -42,6 +46,7 @@ beforeEach(async () => {
   await db.wipe()
   vi.clearAllMocks()
   hold.current = fakeSupabase()
+  hold.recovery = false
 })
 
 describe('AuthProvider: Sitzung und Schlüssel', { tags: ['negativ'] }, () => {
@@ -75,6 +80,14 @@ describe('AuthProvider: Sitzung und Schlüssel', { tags: ['negativ'] }, () => {
       (hold.current as unknown as ReturnType<typeof fakeSupabase>).emit('PASSWORD_RECOVERY'),
     )
     await waitFor(() => expect(text()).toMatch(new RegExp(`^recovery\\|${USER.email}`)))
+  })
+  it('Passwort-Link vor dem ersten Zeichnen eingelöst: Wiederherstellung statt Abmelden (Regression #235)', async () => {
+    hold.recovery = true
+    renderAuth()
+    await waitFor(() => expect(text()).toBe(`recovery|${USER.email}|-|konfiguriert`))
+    expect(
+      (hold.current as unknown as ReturnType<typeof fakeSupabase>).auth.signOut,
+    ).not.toHaveBeenCalled()
   })
   it('beim Verlassen wird der Auth-Hörer abgemeldet', async () => {
     const { unmount } = renderAuth()
